@@ -1,0 +1,325 @@
+/* Estilos para la lista de citas en el perfil de psicólogo */
+.lista-citas {
+    margin-top: 20px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(245,245,250,0.9));
+    border-radius: var(--border-radius-md);
+    border: var(--border-width) solid rgba(0,0,0,0.06);
+}
+
+#citas-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#citas-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: var(--texto-dark);
+}
+
+#citas-list li span {
+    font-size: var(--font-size-md);
+    color: var(--texto-profile);
+}
+
+.btn-eliminar-cita {
+    background: rgb(255,107,107);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+}
+
+.btn-eliminar-cita:hover {
+    background: rgb(255,75,75);
+}
+
+@media (max-width: 600px) {
+    #citas-list li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .btn-eliminar-cita {
+        margin-top: 8px;
+    }
+}
+
+/* Estilos para visualización inline de citas */
+.citas-inline {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.citas-inline .cita {
+    background: rgba(var(--color-primary-rgb), 0.06);
+    border: 1px solid rgba(var(--color-primary-rgb), 0.12);
+    padding: 10px 12px;
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-completada-cita {
+    background: rgb(58,181,74);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+}
+
+.btn-completada-cita[aria-pressed="true"] {
+    background: rgb(46,158,63);
+}
+
+.cita-completada {
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+/* Dropdown de citas y botón externo */
+.citas-dropdown {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.citas-dropdown select {
+    padding: 10px 12px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(0,0,0,0.08);
+    background: white;
+}
+
+.citas-dropdown .btn-completada-cita {
+    background: #ff6b6b;
+}
+
+.msg-cita {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 8px 0 0 0;
+    font-size: var(--font-size-sm);
+    color: rgb(46,158,63); /* verde */
+}
+.citas-dropdown .msg-cita {
+    margin-left: 0;
+}
+.msg-cita.error {
+    color: rgb(197,48,48);
+}
+
+/* Mejoras visuales para el formulario de disponibilidad y el bloque de citas */
+.formulario-disponibilidad {
+    background: linear-gradient(180deg, rgba(255,255,255,0.99), rgba(250,250,252,0.99));
+    padding: 18px;
+    border-radius: var(--border-radius-md);
+    border: var(--border-width) solid rgba(0,0,0,0.04);
+    box-shadow: 0 6px 18px rgba(20,20,30,0.03);
+}
+
+.formulario-disponibilidad label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--texto-profile);
+}
+
+/* Forzar color negro en la etiqueta de fecha/hora dentro de los perfiles */
+label[for="fecha-hora"], .formulario-disponibilidad label[for="fecha-hora"] {
+    color: rgb(0,0,0) !important;
+}
+
+.formulario-disponibilidad input[type="datetime-local"],
+.formulario-disponibilidad select {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid rgba(0,0,0,0.08);
+    background: #fff;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.formulario-disponibilidad .botones {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.formulario-disponibilidad .botones button,
+.formulario-disponibilidad .botones .btn-finalizar {
+    padding: 10px 16px;
+    border-radius: var(--border-radius-md);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+.formulario-disponibilidad .botones button[type="submit"] {
+    background: rgb(var(--color-primary-rgb));
+    color: var(--color-secundary);
+}
+.formulario-disponibilidad .botones .btn-finalizar {
+    background: rgba(240,240,240,0.98);
+    color: var(--texto-dark);
+}
+
+/* Alineación e integración del dropdown de citas dentro del formulario */
+.citas-dropdown {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap; /* permitir que el mensaje baje a la siguiente línea */
+}
+.citas-dropdown select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.citas-dropdown .btn-completada-cita {
+    background: rgb(255,107,107); /* mantener color existente */
+    color: var(--color-secundary);
+    padding: 10px 12px;
+    border-radius: var(--border-radius-md);
+    border: none;
+}
+.citas-dropdown .btn-completada-cita:hover {
+    background: rgb(255,75,75);
+}
+
+/* Estilos mejorados y centrado para el botón de completar cita */
+.citas-dropdown .btn-completada-cita {
+    /* Forzar que ocupe su propia fila y esté centrado */
+    display: block;
+    margin: 8px auto 0 auto; /* centrado horizontalmente */
+    flex-basis: auto;
+    order: 50; /* aparecer antes del mensaje que tiene order:99 */
+
+    /* Estética */
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(20,20,30,0.08);
+    transition: background-color 180ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+.citas-dropdown .btn-completada-cita:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(18,18,24,0.12);
+}
+.citas-dropdown .btn-completada-cita:active {
+    transform: translateY(0);
+}
+.citas-dropdown .btn-completada-cita:focus {
+    outline: 3px solid rgba(46,158,63,0.18);
+    outline-offset: 2px;
+}
+
+/* Forzar que el mensaje de estado dentro del dropdown ocupe su propia fila */
+.citas-dropdown .msg-cita {
+    flex-basis: 100%;
+    order: 99; /* aparecer al final */
+    margin-left: 0;
+}
+
+/* Mensaje de estado junto al botón (inline) */
+.msg-cita {
+    /* kept for backward compatibility if referenced earlier; actual style defined above */
+    margin-left: 8px;
+    font-size: var(--font-size-sm);
+}
+
+/* Debug oculto por defecto: visible sólo si se añade la clase .show-debug en el HTML */
+#debug-citas {
+    display: none;
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #333;
+    background: #fafafa;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px dashed rgba(0,0,0,0.04);
+    margin-top: 8px;
+    white-space: pre-wrap;
+}
+
+/* Título pequeño para la sección de agenda */
+.agenda-title {
+    margin: 0 0 6px 0;
+    font-size: var(--font-size-lg);
+    color: var(--texto-dark);
+}
+
+/* Responsive: mejorar disposición en móviles y escritorios */
+@media (max-width: 768px) {
+    .formulario-disponibilidad {
+        padding: 14px;
+    }
+    .citas-dropdown {
+        gap: 6px;
+    }
+    .citas-dropdown select {
+        width: 100%;
+    }
+    .citas-dropdown .btn-completada-cita {
+        display: block;
+        margin: 8px auto 0 auto;
+        width: auto;
+    }
+    .tarjeta-perfil img {
+        width: 110px;
+        height: 110px;
+    }
+    .msg-cita {
+        font-size: 0.95rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+    .citas-dropdown {
+        gap: 10px;
+    }
+    .citas-dropdown .btn-completada-cita {
+        display: inline-block;
+        margin: 0 0 0 8px;
+        order: 0;
+    }
+}
+
+@media (min-width: 993px) {
+    /* Desktop: keep select and button inline when space allows */
+    .citas-dropdown {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+    .citas-dropdown select {
+        max-width: calc(100% - 140px);
+    }
+    .citas-dropdown .btn-completada-cita {
+        display: inline-block;
+        margin: 0 0 0 12px;
+        order: 0;
+    }
+    .citas-dropdown .msg-cita {
+        flex-basis: 100%;
+        order: 99;
+    }
+}
